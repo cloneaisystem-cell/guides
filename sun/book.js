@@ -16,7 +16,7 @@
   // ---------- sound ----------
   const sndB = document.querySelector('[data-sound]');
   let soundOn = localStorage.getItem('oms-sound') !== 'off';
-  const sfx = ['turn1', 'turn2', 'turn3'].map((n) => { const a = new Audio(`assets/sfx/${n}.mp3`); a.preload = 'auto'; a.volume = 0.6; return a; });
+  const sfx = ['turn1', 'turn2', 'turn3'].map((n) => { const a = new Audio(`assets/sfx/${n}.mp3`); a.preload = 'auto'; a.volume = 0.5; return a; });
   let lastSfx = -1;
   const rustle = () => {
     if (!soundOn) return;
