@@ -4,7 +4,7 @@ Every page = _build/pages/<slug>.html + the shared community section (_build/com
 filled with that page's bridge from PAGES below. New guide: copy pages/anidoodle.html,
 add an entry here, write a NEW bridge (rule: never reuse one; log it in skool-breakdowns/SKOOL-BRIDGES.md).
 """
-import io, os
+import io, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 B = os.path.join(ROOT, "_build")
@@ -45,6 +45,8 @@ PAGES = {
     ),
     # community block + sticky are hand-written inside the page (own Skool link, no shared video)
     "claude-instagram": dict(CAMPAIGN="claude-instagram"),
+    # short guide: its own compact community block + sticky live inside the page
+    "ultron": dict(CAMPAIGN="ultron"),
     "lilred": dict(
         CAMPAIGN="lilred",
         H2="The same reel can get 2,000 views <em>or 2 million</em>.",
@@ -141,7 +143,10 @@ PAGES = {
 COMMUNITY_PRICE = "Try it free for 7 days. Then $9/month or $67/year, and the price you join at stays yours. It goes up as the group grows."
 
 community = io.open(os.path.join(B, "community.html"), encoding="utf-8").read()
+ONLY = sys.argv[1:]  # python _build/build.py ultron  -> builds just that page
 for slug, v in PAGES.items():
+    if ONLY and slug not in ONLY:
+        continue
     src = io.open(os.path.join(B, "pages", slug + ".html"), encoding="utf-8").read()
     block = community if slug != "claude-instagram" else ""
     if "PRICE" in v:
