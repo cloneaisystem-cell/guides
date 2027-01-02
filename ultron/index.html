@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Ultron on your phone: the free 3-step setup</title>
-<meta name="description" content="Install the free Ultron assistant on your Android phone, add one free key and let it use your phone for you. The safe way, step by step.">
-<meta property="og:title" content="Ultron on your phone: the free 3-step setup">
+<title>Ultron on iPhone and Android: the 3-step setup</title>
+<meta name="description" content="Put the Ultron assistant on your iPhone or Android phone. The safe way, step by step.">
+<meta property="og:title" content="Ultron on iPhone and Android: the 3-step setup">
 <meta property="og:image" content="https://cloneaisystem-cell.github.io/guides/ultron/cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +25,13 @@ h1 { font-size: 36px; line-height: 1.2; margin: 0 0 6px; }
 .system > h2 { line-height: 1.24; font-size: 30px; }
 .system { margin-top: 34px; padding-top: 26px; }
 .go b { color: #fff; } .go i { font-style: normal; color: var(--red-hi); padding: 0 3px; font-weight: 800; }
-.sub { margin-bottom: 20px; }
+.sub { margin-bottom: 12px; }
+.os { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin: 0 0 16px; background: var(--panel-2); border: 1px solid #332a24; border-radius: 16px; }
+.os button { min-height: 44px; border: 0; border-radius: 12px; background: transparent; color: #b8a58a; font: 800 16px Inter, system-ui, sans-serif; cursor: pointer; transition: background-color .15s ease-out, color .15s ease-out; }
+.os button[aria-pressed="true"] { background: var(--red); color: var(--cream); }
+html:not([data-os="iphone"]) .for-iphone, html[data-os="iphone"] .for-android { display: none !important; }
+ol.steps .key { font-size: 14.5px; color: #cbbb97; border-top: 1px solid #3a3029; padding-top: 10px; margin: 0 0 2px; }
+ol.steps a:not(.btn), .for-iphone a:not(.btn) { color: var(--cream); }
 ol.steps > li { padding-top: 16px; padding-bottom: 16px; }
 ol.steps > li h3 { margin-bottom: 6px; }
 ol.steps > li p { margin: 0 0 10px; font-size: 16px; }
@@ -49,15 +55,16 @@ ol.steps summary { font-size: 15px; color: #e8dcb4; }
 <body>
 <main>
   <button class="core" type="button" aria-label="Tap to hear what you can ask Ultron">
-    <span class="top"><b>ULTRON</b><span>Android</span></span>
+    <span class="top"><b>ULTRON</b><span>iPhone + Android</span></span>
     <canvas width="600" height="178" aria-hidden="true"></canvas>
     <p class="hint">Tap the core</p>
     <p class="say" aria-live="polite">Good evening. What should I do?</p>
   </button>
-  <h1>Put Ultron on your phone, <em>free</em></h1>
-  <p class="sub">It taps, types and scrolls for you. Android only, still a test version.</p>
+  <h1>Put Ultron on your phone<span class="for-android">, <em>free</em></span></h1>
+  <p class="sub">Works on iPhone and Android.</p>
+  <div class="os" role="group" aria-label="Your phone"><button type="button" data-os="android" aria-pressed="true">Android</button><button type="button" data-os="iphone" aria-pressed="false">iPhone</button></div>
 
-  <ol class="steps">
+  <ol class="steps for-android">
     <li><h3>Install it</h3>
       <p>On your phone, open the newest <b>Android</b> release and tap the file ending in <code>arm64.apk</code>. Then tap <b>Install</b>.</p>
       <a class="btn" href="https://github.com/codeWithNitish01/OpenUltron/releases">Get the app</a></li>
@@ -65,6 +72,16 @@ ol.steps summary { font-size: 15px; color: #e8dcb4; }
       <p class="go">Open Ultron and tap <b>AI key</b> <i>&rsaquo;</i> <b>OpenRouter</b> <i>&rsaquo;</i> <b>Create Key</b>. Copy it, go back and tap <b>Paste my key</b>. It needs no card.</p></li>
     <li><h3>Let it use your phone</h3>
       <p class="go">Tap the round crosshair <i>&rsaquo;</i> <b>Open Android settings</b> <i>&rsaquo;</i> switch on <b>Ultron Pilot</b>. Go back and tap <b>Start Pilot</b>.</p></li>
+  </ol>
+  <ol class="steps for-iphone">
+    <li><h3>Start on your computer</h3>
+      <p>Get the file ending in <code>.ipa</code> and the free app <a href="https://sideloadly.io">Sideloadly</a>. You need iOS 17 or newer.</p>
+      <a class="btn" href="https://github.com/codeWithNitish01/OpenUltron/releases/tag/ios-early">Get the iPhone app</a></li>
+    <li><h3>Put it on your iPhone</h3>
+      <p class="go">Plug in the iPhone, drag the file into Sideloadly, sign in with your Apple ID and press <b>Start</b>.</p></li>
+    <li><h3>Open it and unlock it</h3>
+      <p class="go">In Settings, <b>General</b> <i>&rsaquo;</i> <b>VPN &amp; Device Management</b>, trust the app. In <b>Privacy &amp; Security</b>, switch on <b>Developer Mode</b>. Open Ultron, paste your supporter key and add a free AI key.</p>
+      <p class="key"><b>About the key:</b> the iPhone app is in early access, so it asks for a <a href="https://github.com/codeWithNitish01/OpenUltron#early-access-for-supporters">supporter key</a> ($9 or more, once, paid to Ultron's maker). After the public release it's free for everyone.</p></li>
   </ol>
 
   <section class="system" id="community">
@@ -82,25 +99,38 @@ ol.steps summary { font-size: 15px; color: #e8dcb4; }
   </section>
 
   <h2>Say these first</h2>
-  <ul class="try">
+  <ul class="try for-android">
     <li><q id="t1">Open Clock and set an alarm for 7</q><button class="btn ghost copy" data-copy="t1">Copy</button></li>
     <li><q id="t2">Remember that I park on level 3</q><button class="btn ghost copy" data-copy="t2">Copy</button></li>
     <li><q id="t3">Open Instagram and scroll to my friend's post</q><button class="btn ghost copy" data-copy="t3">Copy</button></li>
   </ul>
-  <p>For a menu or a sign, tap the camera button, point the phone at it and choose <b>Translate</b>.</p>
+  <ul class="try for-iphone">
+    <li><q id="i1">Remind me to call Mom at 5 pm</q><button class="btn ghost copy" data-copy="i1">Copy</button></li>
+    <li><q id="i2">Remember that I park on level 3</q><button class="btn ghost copy" data-copy="i2">Copy</button></li>
+    <li><q id="i3">What's the weather tomorrow?</q><button class="btn ghost copy" data-copy="i3">Copy</button></li>
+  </ul>
+  <p class="for-android">For a menu or a sign, tap the camera button, point the phone at it and choose <b>Translate</b>.</p>
+  <p class="for-iphone">You can also show it something with the camera and ask about it.</p>
 
   <h2>Keep it safe</h2>
-  <ul class="safe">
+  <ul class="safe for-android">
     <li>Pilot needs Android 11 or newer. It asks before it sends, buys or deletes. Read the question before you say yes.</li>
     <li>It stays out of banking apps and never types passwords.</li>
     <li>It can still tap the wrong thing, so watch it. <b>STOP</b> ends it at once.</li>
     <li>To switch it off for good, open Settings, Accessibility, and turn <b>Ultron Pilot</b> off.</li>
   </ul>
+  <ul class="safe for-iphone">
+    <li>Use a second, free Apple ID for Sideloadly, so your main account stays out of it.</li>
+    <li>Download Ultron only from its GitHub page.</li>
+    <li>Your AI keys stay on your iPhone and are never in a backup.</li>
+  </ul>
   <h2>If you get stuck</h2>
-  <details><summary>Samsung blocks the install?</summary><p>Go to Settings, Security and privacy, Auto Blocker. Switch it off, install Ultron, then <b>switch it back on</b>.</p></details>
-  <details><summary>The Pilot switch is grey?</summary><p>Try the switch once. Then open Settings, Apps, Ultron, tap the three dots and choose <b>Allow restricted settings</b>. The switch works after that.</p></details>
-  <details><summary>Can it work without internet?</summary><p>Yes, for answers. In Ultron, open Settings, AI and keys, then <b>On this phone</b>. It's one 2.5 GB download, and it runs best with 6 GB of memory or more.</p></details>
-  <details><summary>I have an iPhone. Can I use it?</summary><p>There's no iPhone version. Ultron also runs on Windows 10 and 11; the steps are on the <a href="https://github.com/codeWithNitish01/OpenUltron">project page</a>.</p></details>
+  <details class="for-android"><summary>Samsung blocks the install?</summary><p>Go to Settings, Security and privacy, Auto Blocker. Switch it off, install Ultron, then <b>switch it back on</b>.</p></details>
+  <details class="for-android"><summary>The Pilot switch is grey?</summary><p>Try the switch once. Then open Settings, Apps, Ultron, tap the three dots and choose <b>Allow restricted settings</b>. The switch works after that.</p></details>
+  <details class="for-android"><summary>Can it work without internet?</summary><p>Yes, for answers. In Ultron, open Settings, AI and keys, then <b>On this phone</b>. It's one 2.5 GB download, and it runs best with 6 GB of memory or more.</p></details>
+  <details class="for-iphone"><summary>Can it tap and type in my apps?</summary><p>Not on iPhone. Apple doesn't let one app control another, so it can't comment or scroll for you there. It talks, remembers, sets reminders, looks things up and opens common apps. Tapping and typing work on Android.</p></details>
+  <details class="for-iphone"><summary>It stopped opening after a week?</summary><p>That's Apple's 7-day limit for apps installed this way. Plug the iPhone in and press <b>Start</b> in Sideloadly again, with the same Apple ID. Your chats and keys stay.</p></details>
+  <details class="for-iphone"><summary>Where are the full iPhone steps?</summary><p>In the <a href="https://github.com/codeWithNitish01/OpenUltron/blob/feat/ios/docs/getting-started/iphone.md">official iPhone guide</a>, with a fix for every error.</p></details>
 
   <footer>Ultron (OpenUltron) is an open-source project, Apache-2.0. Source: <a href="https://github.com/codeWithNitish01/OpenUltron">GitHub</a>. I'm not affiliated with it. Questions? DM @lexu.builds</footer>
 </main>
@@ -111,7 +141,9 @@ ol.steps summary { font-size: 15px; color: #e8dcb4; }
   const el = document.querySelector('.core'), cv = el.querySelector('canvas'), c = cv.getContext('2d'), say = el.querySelector('.say'), hint = el.querySelector('.hint');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, N = 760, G = Math.PI * (3 - Math.sqrt(5));
   const P = Array.from({length: N}, (_, i) => { const y = 1 - 2 * (i + .5) / N, r = Math.sqrt(1 - y * y), a = i * G; return [Math.cos(a) * r, y, Math.sin(a) * r]; });
-  const TALK = [['You say', 'Comment on my friend\u2019s post'], ['Ultron asks', 'Post this comment?'], ['You say', 'Remember that I park on level 3'], ['Ultron', 'You park on level 3.'], ['Camera', 'What does this menu say?']];
+  const ANDROID = [['You say', 'Comment on my friend\u2019s post'], ['Ultron asks', 'Post this comment?'], ['You say', 'Remember that I park on level 3'], ['Ultron', 'You park on level 3.'], ['Camera', 'What does this menu say?']];
+  const IPHONE = [['You say', 'Remember that I park on level 3'], ['Ultron', 'You park on level 3.'], ['You say', 'Remind me to call Mom at 5 pm'], ['Camera', 'What does this menu say?']];
+  let TALK = ANDROID;
   let k = -1, e = 0, seen = true, W = 0, H = 178, d = 1, timer;
   const size = () => { d = Math.min(2, devicePixelRatio || 1); W = el.clientWidth; cv.width = W * d; cv.height = H * d; };
   const draw = (ms) => {
@@ -131,6 +163,11 @@ ol.steps summary { font-size: 15px; color: #e8dcb4; }
   new IntersectionObserver(([x]) => { const was = seen; seen = x.isIntersecting; if (seen && !was && !calm) requestAnimationFrame(draw); }).observe(el);
   requestAnimationFrame(draw); el.addEventListener('click', () => { clearInterval(timer); next(); });
   if (!calm) timer = setInterval(() => seen && next(), 3200);
+  // phone switch: opens on the visitor's own phone
+  const root = document.documentElement, tabs = document.querySelectorAll('.os button');
+  const pick = (os) => { root.dataset.os = os; TALK = os === 'iphone' ? IPHONE : ANDROID; k = -1; tabs.forEach((b) => b.setAttribute('aria-pressed', b.dataset.os === os)); };
+  tabs.forEach((b) => b.addEventListener('click', () => pick(b.dataset.os)));
+  pick(/iPhone|iPad/.test(navigator.userAgent) ? 'iphone' : 'android');
   // community video: the player loads only after a tap
   const v = document.querySelector('.loom');
   v.querySelector('.playbtn').addEventListener('click', () => { const id = v.dataset.loom;
